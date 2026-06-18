@@ -6,7 +6,7 @@ export type Role = "DRH" | "COMMANDANT" | "DIRECTEUR" | "MINISTRE" | "AGENT" | "
 
 export type StatutWorkflow = "SOUMIS" | "VALIDE_CHEF" | "VALIDE_DRH" | "VALIDE_DIRECTION" | "VALIDE_MINISTRE" | "REJETE"
 
-export type CategorieSignalement = "RACKET" | "CORRUPTION" | "ABUS_AUTORITE" | "VIOLENCE" | "AUTRE"
+export type CategorieSignalement = "RACKET" | "CORRUPTION" | "ABUS_AUTORITE" | "VIOLENCE" | "FAVORITISME" | "AUTRE"
 
 export type StatutSignalement = "RECU" | "EN_ENQUETE" | "CLOTURE"
 

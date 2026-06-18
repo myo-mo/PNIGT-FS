@@ -5,20 +5,19 @@ import { useAuthStore } from "../../store/authStore"
 
 export default function OtpPage() {
   const [otpInput, setOtpInput] = useState("")
-
   const navigate = useNavigate()
-
+  
   const code = useOtpStore((s) => s.code)
-  const role = useOtpStore((s) => s.role)
-  const clearOtp = useOtpStore((s) => s.clearOtp)
 
+  const clearOtp = useOtpStore((s) => s.clearOtp)
   const user = useAuthStore((s) => s.user)
 
   const handleValidate = () => {
     if (otpInput === code) {
       clearOtp()
-
-      if (role === "AGENT") {
+      
+      // Redirection selon le rôle
+      if (user?.role === "AGENT") {
         navigate("/portail")
       } else {
         navigate("/dashboard")
@@ -34,43 +33,26 @@ export default function OtpPage() {
   }
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        background: "#f5f7fa",
-      }}
-    >
-      <div
-        style={{
-          background: "#fff",
-          padding: 40,
-          borderRadius: 16,
-          width: 400,
-          boxShadow: "0 10px 30px rgba(0,0,0,0.1)",
-        }}
-      >
-        <h2
-          style={{
-            textAlign: "center",
-            marginBottom: 10,
-          }}
-        >
+    <div style={{
+      minHeight: "100vh",
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      background: "#f5f7fa",
+    }}>
+      <div style={{
+        background: "#fff",
+        padding: 40,
+        borderRadius: 16,
+        width: 400,
+        boxShadow: "0 10px 30px rgba(0,0,0,0.1)",
+      }}>
+        <h2 style={{ textAlign: "center", marginBottom: 10 }}>
           Authentification 2FA
         </h2>
-
-        <p
-          style={{
-            textAlign: "center",
-            color: "#666",
-            marginBottom: 30,
-          }}
-        >
+        <p style={{ textAlign: "center", color: "#666", marginBottom: 30 }}>
           Entrez le code de vérification reçu.
         </p>
-
         <input
           type="text"
           value={otpInput}
@@ -88,7 +70,6 @@ export default function OtpPage() {
             boxSizing: "border-box",
           }}
         />
-
         <button
           onClick={handleValidate}
           style={{
