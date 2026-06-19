@@ -33,14 +33,6 @@ export default function AgentDetailPage() {
     )
   }
 
-  const corpsColors: Record<string, string> = {
-    FAC: "#1B4332",
-    GEN: "#003087",
-    POL: "#1A1A2E",
-    EAF: "#2D6A4F",
-    PRC: "#C1121F",
-  }
-
   const corpsLabels: Record<string, string> = {
     FAC: "FACI",
     GEN: "Gendarmerie Nationale",
@@ -60,7 +52,6 @@ export default function AgentDetailPage() {
   }
 
   const initials = `${agent.nom[0]}${agent.prenoms[0]}`.toUpperCase()
-  const corpsColor = corpsColors[agent.corps] || "#6C757D"
 
   // Données mockées pour la carrière
   const carriere = [
@@ -112,153 +103,181 @@ export default function AgentDetailPage() {
         <span style={{ color: "var(--text)", fontWeight: 600 }}>Fiche Agent</span>
       </div>
 
-      {/* Hero avec photo */}
-      <div className="hero-agent">
-        {/* Photo / Avatar */}
+      {/* Hero avec cadre photo professionnel */}
+      <div className="hero-agent" style={{ marginBottom: 20, display: "flex", alignItems: "center", gap: 24 }}>
+        {/* Cadre photo - format carte d'identité */}
         <div style={{
-          width: 68,
-          height: 68,
-          borderRadius: "50%",
-          background: `linear-gradient(135deg, ${corpsColor}, ${corpsColor}dd)`,
+          width: 130,
+          height: 160,
+          border: "2px solid rgba(255,255,255,0.25)",
+          borderRadius: 10,
+          background: "rgba(255,255,255,0.06)",
           display: "flex",
+          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          fontSize: 28,
-          fontWeight: 800,
-          color: "#fff",
           flexShrink: 0,
-          border: "3px solid rgba(255,255,255,.15)",
           position: "relative",
-          zIndex: 1,
+          boxShadow: "0 4px 16px rgba(0,0,0,0.2)",
         }}>
-          {initials}
+          {/* Icône photo */}
+          <div style={{
+            fontSize: 48,
+            opacity: 0.6,
+            marginBottom: 4,
+          }}>
+            📷
+          </div>
+          {/* Texte "PHOTO" */}
+          <div style={{
+            fontSize: 9,
+            fontWeight: 700,
+            color: "rgba(255,255,255,0.4)",
+            letterSpacing: 2,
+            textTransform: "uppercase",
+          }}>
+            Photo
+          </div>
+          {/* Initiales en bas à droite */}
+          <div style={{
+            position: "absolute",
+            bottom: 6,
+            right: 8,
+            background: "rgba(0,0,0,0.5)",
+            color: "#fff",
+            fontSize: 10,
+            fontWeight: 700,
+            padding: "2px 10px",
+            borderRadius: 4,
+            letterSpacing: 1,
+          }}>
+            {initials}
+          </div>
         </div>
 
-        <div className="hero-info">
+        <div className="hero-info" style={{ flex: 1 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-            <h2>{agent.nom} {agent.prenoms}</h2>
+            <h2 style={{ fontSize: 20, fontWeight: 900, margin: 0 }}>{agent.nom} {agent.prenoms}</h2>
             {getStatutBadge(agent.statut)}
-            <span style={{
-              background: "rgba(255,255,255,.12)",
-              color: "rgba(255,255,255,.8)",
-              padding: "3px 10px",
-              borderRadius: 6,
-              fontSize: 11,
-              fontWeight: 800,
+            <span style={{ 
+              background: "rgba(255,255,255,.15)", 
+              color: "#fff", 
+              padding: "3px 12px", 
+              borderRadius: 6, 
+              fontSize: 11, 
+              fontWeight: 800 
             }}>
               {agent.grade}
             </span>
-            <span style={{
-              background: "rgba(255,255,255,.12)",
-              color: "rgba(255,255,255,.8)",
-              padding: "3px 10px",
-              borderRadius: 6,
-              fontSize: 11,
-              fontWeight: 800,
+            <span style={{ 
+              background: "rgba(255,255,255,.12)", 
+              color: "rgba(255,255,255,.85)", 
+              padding: "3px 12px", 
+              borderRadius: 6, 
+              fontSize: 11, 
+              fontWeight: 800 
             }}>
               {corpsLabels[agent.corps] || agent.corps}
             </span>
           </div>
-          <div className="hero-meta">
-            <div className="hero-meta-item">
-              <span>🪪</span> <strong>{agent.matricule}</strong>
+          <div className="hero-meta" style={{ display: "flex", gap: 16, flexWrap: "wrap", marginTop: 6 }}>
+            <div className="hero-meta-item" style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 12, color: "rgba(255,255,255,0.6)" }}>
+              🪪 <strong style={{ color: "rgba(255,255,255,0.9)" }}>{agent.matricule}</strong>
             </div>
-            <div className="hero-meta-item">
-              <span>🏢</span> <strong>{agent.unite}</strong>
+            <div className="hero-meta-item" style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 12, color: "rgba(255,255,255,0.6)" }}>
+              🏢 <strong style={{ color: "rgba(255,255,255,0.9)" }}>{agent.unite}</strong>
             </div>
-            <div className="hero-meta-item">
-              <span>📅</span> <strong>{new Date().getFullYear() - new Date(agent.dateRecrutement).getFullYear()} ans de service</strong>
-            </div>
-            <div className="hero-meta-item">
-              <span>🛡️</span> <strong>Chef de Section Sécurité</strong>
+            <div className="hero-meta-item" style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 12, color: "rgba(255,255,255,0.6)" }}>
+              📅 <strong style={{ color: "rgba(255,255,255,0.9)" }}>{new Date().getFullYear() - new Date(agent.dateRecrutement).getFullYear()} ans de service</strong>
             </div>
           </div>
         </div>
-      </div>
 
-<div className="hero-actions">
-  {/* Bouton Mutation - ORANGE */}
-  <button 
-    style={{ 
-      background: "#F4A261", 
-      border: "none",
-      color: "#fff",
-      padding: "8px 16px",
-      borderRadius: "8px",
-      fontSize: "12px",
-      fontWeight: 700,
-      cursor: "pointer",
-      display: "inline-flex",
-      alignItems: "center",
-      gap: "6px",
-      transition: "0.15s",
-      fontFamily: "var(--font)",
-    }}
-    onMouseEnter={(e) => {
-      e.currentTarget.style.background = "#E76F51"
-    }}
-    onMouseLeave={(e) => {
-      e.currentTarget.style.background = "#F4A261"
-    }}
-  >
-    <ArrowRightLeft size={14} /> Mutation
-  </button>
-  
-  {/* Bouton Promouvoir - VIOLET */}
-  <button 
-    style={{ 
-      background: "#8B5CF6", 
-      border: "none",
-      color: "#fff",
-      padding: "8px 16px",
-      borderRadius: "8px",
-      fontSize: "12px",
-      fontWeight: 700,
-      cursor: "pointer",
-      display: "inline-flex",
-      alignItems: "center",
-      gap: "6px",
-      transition: "0.15s",
-      fontFamily: "var(--font)",
-    }}
-    onMouseEnter={(e) => {
-      e.currentTarget.style.background = "#7C3AED"
-    }}
-    onMouseLeave={(e) => {
-      e.currentTarget.style.background = "#8B5CF6"
-    }}
-  >
-    <Medal size={14} /> Promouvoir
-  </button>
-  
-  {/* Bouton PDF - BLEU */}
-  <button 
-    style={{ 
-      background: "#3B82F6", 
-      border: "none",
-      color: "#fff",
-      padding: "8px 16px",
-      borderRadius: "8px",
-      fontSize: "12px",
-      fontWeight: 700,
-      cursor: "pointer",
-      display: "inline-flex",
-      alignItems: "center",
-      gap: "6px",
-      transition: "0.15s",
-      fontFamily: "var(--font)",
-    }}
-    onMouseEnter={(e) => {
-      e.currentTarget.style.background = "#2563EB"
-    }}
-    onMouseLeave={(e) => {
-      e.currentTarget.style.background = "#3B82F6"
-    }}
-    onClick={() => window.print()}
-  >
-    <Printer size={14} /> PDF
-  </button>
-</div>
+        {/* Boutons d'action */}
+        <div className="hero-actions" style={{ display: "flex", gap: 7, flexShrink: 0 }}>
+          {/* Mutation - Orange */}
+          <button 
+            style={{ 
+              background: "#F4A261", 
+              border: "none",
+              color: "#fff",
+              padding: "8px 14px",
+              borderRadius: "8px",
+              fontSize: "11px",
+              fontWeight: 700,
+              cursor: "pointer",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "5px",
+              transition: "0.15s",
+              fontFamily: "var(--font)",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = "#E76F51"
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = "#F4A261"
+            }}
+          >
+            <ArrowRightLeft size={14} /> Mutation
+          </button>
+          
+          {/* Promouvoir - Violet */}
+          <button 
+            style={{ 
+              background: "#8B5CF6", 
+              border: "none",
+              color: "#fff",
+              padding: "8px 14px",
+              borderRadius: "8px",
+              fontSize: "11px",
+              fontWeight: 700,
+              cursor: "pointer",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "5px",
+              transition: "0.15s",
+              fontFamily: "var(--font)",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = "#7C3AED"
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = "#8B5CF6"
+            }}
+          >
+            <Medal size={14} /> Promouvoir
+          </button>
+          
+          {/* PDF - Bleu */}
+          <button 
+            style={{ 
+              background: "#3B82F6", 
+              border: "none",
+              color: "#fff",
+              padding: "8px 14px",
+              borderRadius: "8px",
+              fontSize: "11px",
+              fontWeight: 700,
+              cursor: "pointer",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "5px",
+              transition: "0.15s",
+              fontFamily: "var(--font)",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = "#2563EB"
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = "#3B82F6"
+            }}
+            onClick={() => window.print()}
+          >
+            <Printer size={14} /> PDF
+          </button>
+        </div>
+      </div>
 
       {/* Onglets */}
       <div className="tabs">

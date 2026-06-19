@@ -12,12 +12,9 @@ import {
   Search
 } from "lucide-react"
 import { useState } from "react"
+import logoCI from "../../assets/logo-ci.jpeg"
 
-interface Props {
-  children: React.ReactNode
-}
-
-export default function AgentLayout({ children }: Props) {
+export default function AgentLayout({ children }: { children: React.ReactNode }) {
   const user = useAuthStore((s) => s.user)
   const logout = useAuthStore((s) => s.logout)
   const location = useLocation()
@@ -51,12 +48,12 @@ export default function AgentLayout({ children }: Props) {
   const initials = user?.nom ? user.nom.substring(0, 2).toUpperCase() : "AG"
 
   const navItems = [
-  { icon: Home, label: "Accueil", path: "/portail" },
-  { icon: UserCircle, label: "Ma fiche", path: "/portail/fiche" },
-  { icon: FileText, label: "Mes demandes", path: "/portail/demandes" },
-  { icon: Calendar, label: "Mon parcours", path: "/portail/parcours" },
-  { icon: Award, label: "Mes formations", path: "/portail/formations" },
-]
+    { icon: Home, label: "Accueil", path: "/portail" },
+    { icon: UserCircle, label: "Ma fiche", path: "/portail/fiche" },
+    { icon: FileText, label: "Mes demandes", path: "/portail/demandes" },
+    { icon: Calendar, label: "Mon parcours", path: "/portail/parcours" },
+    { icon: Award, label: "Mes formations", path: "/portail/formations" },
+  ]
 
   return (
     <div style={{ display: "flex", minHeight: "100vh", width: "100%" }}>
@@ -78,27 +75,33 @@ export default function AgentLayout({ children }: Props) {
         overflowY: "auto",
         overflowX: "hidden",
       }}>
-        {/* Brand */}
+        {/* Brand - avec logo CI */}
         <div style={{ padding: "16px 18px 14px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
+            {/* Logo CI - sans fond, taille 42px */}
             <div style={{
-              width: 38,
-              height: 38,
-              borderRadius: 10,
-              background: "linear-gradient(135deg, #F4A261, #E76F51)",
+              width: 42,
+              height: 42,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 16,
               flexShrink: 0,
             }}>
-              🛡️
+              <img 
+                src={logoCI} 
+                alt="Logo Côte d'Ivoire" 
+                style={{ 
+                  width: "100%", 
+                  height: "100%", 
+                  objectFit: "contain",
+                }} 
+              />
             </div>
             <div>
-              <strong style={{ display: "block", fontSize: 13, fontWeight: 800, letterSpacing: "0.3px" }}>
+              <strong style={{ display: "block", fontSize: 14, fontWeight: 800, letterSpacing: "0.3px", color: "#fff" }}>
                 DEFCI-SMART
               </strong>
-              <span style={{ color: "rgba(255,255,255,0.3)", fontSize: 9 }}>
+              <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 9 }}>
                 Portail Agent
               </span>
             </div>
@@ -226,7 +229,7 @@ export default function AgentLayout({ children }: Props) {
         minHeight: "100vh",
         paddingLeft: 260,
       }}>
-        {/* Topbar Agent (simplifiée) */}
+        {/* Topbar Agent */}
         <header style={{
           position: "fixed",
           top: 0,

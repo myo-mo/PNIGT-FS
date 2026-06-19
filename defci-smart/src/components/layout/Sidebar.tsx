@@ -18,6 +18,7 @@ import {
   X
 } from "lucide-react"
 import { useState } from "react"
+import logoCI from "../../assets/logo-ci.jpeg"
 
 export default function Sidebar() {
   const user = useAuthStore((s) => s.user)
@@ -47,14 +48,14 @@ export default function Sidebar() {
     cursor: "pointer",
   })
 
-  const sectionTitle = () => ({
+  const sectionTitle = {
     padding: "12px 14px 6px",
     fontSize: "10px",
     fontWeight: 700,
     letterSpacing: "1px",
     textTransform: "uppercase" as const,
     color: "rgba(255,255,255,0.25)",
-  })
+  }
 
   const navItems = [
     {
@@ -80,13 +81,13 @@ export default function Sidebar() {
       ] : []
     },
     {
-  section: "SIGNAL-CI",
-  items: isAgent 
-    ? [] // L'agent ne voit RIEN de SIGNAL-CI
-    : [
-        { icon: Bell, label: "Dashboard auditeur", path: "/signal/audit", badge: "14", badgeColor: "red" },
-      ]
-  },
+      section: "SIGNAL-CI",
+      items: isAgent 
+        ? [] 
+        : [
+            { icon: Bell, label: "Dashboard auditeur", path: "/signal/audit", badge: "14", badgeColor: "red" },
+          ]
+    },
     {
       section: "Reporting & IA",
       items: isAgent ? [] : [
@@ -166,27 +167,33 @@ export default function Sidebar() {
           overflowX: "hidden",
         }}
       >
-        {/* Brand */}
+        {/* Brand - avec logo CI */}
         <div style={{ padding: "16px 18px 14px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
+            {/* Logo CI - sans fond, taille 42px */}
             <div style={{
-              width: 38,
-              height: 38,
-              borderRadius: 10,
-              background: "linear-gradient(135deg, #F4A261, #E76F51)",
+              width: 42,
+              height: 42,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 16,
               flexShrink: 0,
             }}>
-              🛡️
+              <img 
+                src={logoCI} 
+                alt="Logo Côte d'Ivoire" 
+                style={{ 
+                  width: "100%", 
+                  height: "100%", 
+                  objectFit: "contain",
+                }} 
+              />
             </div>
             <div>
-              <strong style={{ display: "block", fontSize: 13, fontWeight: 800, letterSpacing: "0.3px" }}>
+              <strong style={{ display: "block", fontSize: 14, fontWeight: 800, letterSpacing: "0.3px", color: "#fff" }}>
                 DEFCI-SMART
               </strong>
-              <span style={{ color: "rgba(255,255,255,0.3)", fontSize: 9 }}>
+              <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 9 }}>
                 Gouvernance Numérique FDS-CI
               </span>
             </div>
@@ -245,12 +252,11 @@ export default function Sidebar() {
         {/* Navigation */}
         <nav style={{ flex: 1, padding: "6px 0", overflowY: "auto" }}>
           {navItems.map((section, idx) => {
-            // Si la section n'a pas d'items, on ne l'affiche pas
             if (section.items.length === 0) return null
             
             return (
               <div key={idx}>
-                <div style={sectionTitle()}>
+                <div style={sectionTitle}>
                   {section.section}
                 </div>
                 {section.items.map((item, i) => (

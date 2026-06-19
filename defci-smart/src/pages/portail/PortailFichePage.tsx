@@ -3,7 +3,6 @@ import { useAuthStore } from "../../store/authStore"
 import { AGENTS } from "../../data/mock"
 import { Printer } from "lucide-react"
 
-
 export default function PortailFichePage() {
   const user = useAuthStore((s) => s.user)
   
@@ -49,71 +48,127 @@ export default function PortailFichePage() {
         </div>
       </div>
 
-      {/* Hero */}
-      <div className="hero-agent" style={{ marginBottom: 20, display: "flex", alignItems: "center", gap: 18 }}>
-  <div style={{
-    width: 80,
-    height: 80,
-    borderRadius: "50%",
-    background: "linear-gradient(135deg, #F4A261, #E76F51)",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    fontSize: 32,
-    fontWeight: 900,
-    color: "#fff",
-    flexShrink: 0,
-    border: "3px solid rgba(255,255,255,.15)",
-  }}>
-    {initials}
-  </div>
-  <div className="hero-info">
-    <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-      <h2>{agent.nom} {agent.prenoms}</h2>
-      {getStatutBadge(agent.statut)}
-      <span style={{ 
-        background: "rgba(255,255,255,.15)", 
-        color: "#fff", 
-        padding: "3px 10px", 
-        borderRadius: 6, 
-        fontSize: 11, 
-        fontWeight: 800 
-      }}>
-        {agent.grade}
-      </span>
-    </div>
-    <div className="hero-meta">
-      <div className="hero-meta-item">🪪 <strong>{agent.matricule}</strong></div>
-      <div className="hero-meta-item">🏢 <strong>{agent.unite}</strong></div>
-      <div className="hero-meta-item">📅 <strong>{new Date().getFullYear() - new Date(agent.dateRecrutement).getFullYear()} ans de service</strong></div>
-    </div>
-  </div>
-  {/* 👇 AJOUTE CE BLOC ICI 👇 */}
-  <div style={{ display: "flex", gap: 7, position: "relative", zIndex: 1, flexShrink: 0 }}>
-<button 
-  className="hbtn" 
-  style={{ 
-    background: "var(--accent)", 
-    borderColor: "var(--accent)",
-    color: "#fff",
-    padding: "8px 16px",
-    borderRadius: "8px",
-    border: "none",
-    fontSize: "12px",
-    fontWeight: 700,
-    cursor: "pointer",
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "6px",
-    transition: "0.15s",
-    fontFamily: "var(--font)",
-  }}
-  onClick={() => window.print()}
->
-  <Printer size={14} /> PDF
-</button>
-  </div>
-</div>
+      {/* Hero avec cadre photo professionnel */}
+      <div className="hero-agent" style={{ marginBottom: 20, display: "flex", alignItems: "center", gap: 24 }}>
+        {/* Cadre photo - format carte d'identité */}
+        <div style={{
+          width: 130,
+          height: 160,
+          border: "2px solid rgba(255,255,255,0.25)",
+          borderRadius: 10,
+          background: "rgba(255,255,255,0.06)",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          flexShrink: 0,
+          position: "relative",
+          boxShadow: "0 4px 16px rgba(0,0,0,0.2)",
+        }}>
+          {/* Icône photo */}
+          <div style={{
+            fontSize: 48,
+            opacity: 0.6,
+            marginBottom: 4,
+          }}>
+            📷
+          </div>
+          {/* Texte "PHOTO" */}
+          <div style={{
+            fontSize: 9,
+            fontWeight: 700,
+            color: "rgba(255,255,255,0.4)",
+            letterSpacing: 2,
+            textTransform: "uppercase",
+          }}>
+            Photo
+          </div>
+          {/* Initiales en bas à droite */}
+          <div style={{
+            position: "absolute",
+            bottom: 6,
+            right: 8,
+            background: "rgba(0,0,0,0.5)",
+            color: "#fff",
+            fontSize: 10,
+            fontWeight: 700,
+            padding: "2px 10px",
+            borderRadius: 4,
+            letterSpacing: 1,
+          }}>
+            {initials}
+          </div>
+        </div>
+
+        <div className="hero-info" style={{ flex: 1 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+            <h2 style={{ fontSize: 20, fontWeight: 900, margin: 0 }}>{agent.nom} {agent.prenoms}</h2>
+            {getStatutBadge(agent.statut)}
+            <span style={{ 
+              background: "rgba(255,255,255,.15)", 
+              color: "#fff", 
+              padding: "3px 12px", 
+              borderRadius: 6, 
+              fontSize: 11, 
+              fontWeight: 800 
+            }}>
+              {agent.grade}
+            </span>
+            <span style={{ 
+              background: "rgba(255,255,255,.12)", 
+              color: "rgba(255,255,255,.85)", 
+              padding: "3px 12px", 
+              borderRadius: 6, 
+              fontSize: 11, 
+              fontWeight: 800 
+            }}>
+              {corpsLabels[agent.corps] || agent.corps}
+            </span>
+          </div>
+          <div className="hero-meta" style={{ display: "flex", gap: 16, flexWrap: "wrap", marginTop: 6 }}>
+            <div className="hero-meta-item" style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 12, color: "rgba(255,255,255,0.6)" }}>
+              🪪 <strong style={{ color: "rgba(255,255,255,0.9)" }}>{agent.matricule}</strong>
+            </div>
+            <div className="hero-meta-item" style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 12, color: "rgba(255,255,255,0.6)" }}>
+              🏢 <strong style={{ color: "rgba(255,255,255,0.9)" }}>{agent.unite}</strong>
+            </div>
+            <div className="hero-meta-item" style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 12, color: "rgba(255,255,255,0.6)" }}>
+              📅 <strong style={{ color: "rgba(255,255,255,0.9)" }}>{new Date().getFullYear() - new Date(agent.dateRecrutement).getFullYear()} ans de service</strong>
+            </div>
+          </div>
+        </div>
+
+        {/* Bouton PDF */}
+        <div style={{ display: "flex", gap: 7, flexShrink: 0 }}>
+          <button 
+            style={{ 
+              background: "#3B82F6", 
+              border: "none",
+              color: "#fff",
+              padding: "10px 18px",
+              borderRadius: "8px",
+              fontSize: "12px",
+              fontWeight: 700,
+              cursor: "pointer",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              transition: "0.15s",
+              fontFamily: "var(--font)",
+              boxShadow: "0 2px 8px rgba(59,130,246,0.3)",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = "#2563EB"
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = "#3B82F6"
+            }}
+            onClick={() => window.print()}
+          >
+            <Printer size={14} /> PDF
+          </button>
+        </div>
+      </div>
 
       {/* Grille d'informations */}
       <div className="grid-2">

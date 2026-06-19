@@ -1,4 +1,5 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
+import type { Signalement } from "../../types"
 import DashboardLayout from "../../components/layout/DashboardLayout"
 import { useSignalStore } from "../../store/signalStore"
 import { Eye, Filter, RefreshCw, Search } from "lucide-react"
@@ -9,7 +10,8 @@ export default function SignalAuditPage() {
   const [filtre, setFiltre] = useState("TOUS")
   const [searchQuery, setSearchQuery] = useState("")
   const [filtreCategorie, setFiltreCategorie] = useState("TOUS")
-  const [selectedSignal, setSelectedSignal] = useState<any>(null)
+  const [selectedSignal, setSelectedSignal] = useState<Signalement | null>(null)
+  const [nowThreshold, setNowThreshold] = useState<number>(Infinity)
 
   // Statistiques
   const total = signalements.length
@@ -43,12 +45,18 @@ export default function SignalAuditPage() {
   // Fonction pour changer le statut avec mise à jour immédiate
   const handleChangerStatut = (id: string, nouveauStatut: string) => {
     console.log("🔄 Changement de statut:", id, "→", nouveauStatut)
-    mettreAJourStatut(id, nouveauStatut as any)
+    mettreAJourStatut(id, nouveauStatut as Signalement["statut"])
     // Fermer la modale si elle est ouverte
     if (selectedSignal && selectedSignal.id === id) {
       setSelectedSignal(null)
     }
   }
+
+  useEffect(() => {
+    // Définir le seuil 'nouveau' juste après le rendu initial (éviter setState synchrone)
+    const t = setTimeout(() => setNowThreshold(Date.now() - 3600000), 0)
+    return () => clearTimeout(t)
+  }, [])
 
   const getStatutBadge = (statut: string) => {
     switch(statut) {
@@ -285,7 +293,7 @@ export default function SignalAuditPage() {
                 <tr key={s.id}>
                   <td className="mono" style={{ fontSize: 11, fontWeight: 700 }}>
                     {s.numeroSuivi}
-                    {new Date(s.dateCreation).getTime() > Date.now() - 3600000 && (
+                    {new Date(s.dateCreation).getTime() > nowThreshold && (
                       <span style={{
                         background: "#E63946",
                         color: "#fff",

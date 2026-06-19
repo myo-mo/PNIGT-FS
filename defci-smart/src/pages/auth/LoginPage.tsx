@@ -5,6 +5,7 @@ import { LOGINS } from "../../data/mock"
 import { Shield, Eye, EyeOff, AlertCircle } from "lucide-react"
 import { generateOtp } from "../../utils/otp"
 import { useOtpStore } from "../../store/otpStore"
+import logoCI from "../../assets/logo-ci.jpeg"  // ou .svg, .jpg
 
 export default function LoginPage() {
   const [matricule, setMatricule] = useState("")
@@ -78,20 +79,25 @@ export default function LoginPage() {
 
         <div style={{ position: "relative", textAlign: "center", maxWidth: 360 }}>
           {/* Logo */}
-          <div style={{
-            width: 80,
-            height: 80,
-            background: "#F4A261",
-            borderRadius: 20,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            margin: "0 auto 16px",
-            fontSize: 36,
-            boxShadow: "0 8px 32px rgba(244,162,97,0.3)",
-          }}>
-            🛡️
-          </div>
+          {/* Logo - sans fond, plus grand */}
+<div style={{
+  width: 120,           // ← plus grand
+  height: 120,          // ← plus grand
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  margin: "0 auto 12px",
+}}>
+  <img 
+    src={logoCI} 
+    alt="Logo Côte d'Ivoire" 
+    style={{ 
+      width: "100%", 
+      height: "100%", 
+      objectFit: "contain",
+    }} 
+  />
+</div>
 
           {/* DRAPEAU CI - AJOUTÉ */}
           <div style={{
