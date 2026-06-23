@@ -284,8 +284,8 @@ Projet réalisé dans le cadre du **Concours Universitaire — Digitalisation de
 
 | Membre | Rôle |
 |--------|------|
-| [Ton nom] | Documentation, Stratégie, Maquettes, Présentation |
-| [Nom coéquipier] | Développement frontend, Prototype, Déploiement |
+| Maelle Ouattara | Documentation, Stratégie, Maquettes, Présentation |
+| Lois Offo | Développement frontend, Prototype, Déploiement |
 
 ---
 
